@@ -1,0 +1,180 @@
+command,lid_hex,byte_count,responded_engine_off,responded_engine_on,mapping_status,mapped_name
+2101,01,1,yes,yes,unmapped,
+2103,03,3,yes,yes,verified,ECU Odometer
+2107,07,3,yes,yes,unmapped,
+2108,08,1,yes,yes,unmapped,
+2109,09,2,yes,yes,unmapped,
+210A,0A,1,yes,yes,unmapped,
+2120,20,1,yes,yes,unmapped,
+2121,21,2,yes,yes,verified,Injector Fuel Correction Cylinder 1
+2122,22,2,yes,yes,verified,Injector Fuel Correction Cylinder 2
+2123,23,2,yes,yes,verified,Injector Fuel Correction Cylinder 3
+2124,24,2,yes,yes,verified,Injector Fuel Correction Cylinder 4
+212A,2A,2,yes,yes,unmapped,
+212C,2C,2,yes,yes,unmapped,
+212D,2D,2,yes,yes,unmapped,
+2130,30,2,yes,yes,verified,Engine Speed (RPM)
+2131,31,2,yes,yes,verified,Vehicle Speed (True ECU / Q9.7)
+2132,32,2,yes,yes,unmapped,
+2133,33,2,yes,yes,unmapped,
+2134,34,2,yes,yes,unmapped,
+2135,35,2,yes,yes,unmapped,
+2136,36,2,yes,yes,unmapped,
+2137,37,2,yes,yes,unmapped,
+2138,38,1,yes,yes,unmapped,
+2139,39,2,yes,yes,unmapped,
+213A,3A,1,yes,yes,unmapped,
+213B,3B,1,yes,yes,unmapped,
+213D,3D,1,yes,yes,unmapped,
+213E,3E,2,yes,yes,verified,Accelerator Pedal Position
+213F,3F,2,yes,yes,observed,Accelerator Pedal Track 1 (Raw/ADC)
+2140,40,2,yes,yes,observed,Accelerator Pedal Track 2 (Raw/ADC)
+2141,41,1,yes,yes,unmapped,
+2142,42,2,yes,yes,unmapped,
+2143,43,2,yes,yes,unmapped,
+2144,44,1,yes,yes,unmapped,
+2145,45,1,yes,yes,unmapped,
+2146,46,2,yes,yes,unmapped,
+2147,47,2,yes,yes,unmapped,
+2148,48,2,yes,yes,unmapped,
+2149,49,1,yes,yes,unmapped,
+214A,4A,1,yes,yes,unmapped,
+214B,4B,1,yes,yes,unmapped,
+214D,4D,2,yes,yes,unmapped,
+214E,4E,2,yes,yes,unmapped,
+214F,4F,2,yes,yes,unmapped,
+2150,50,2,yes,yes,verified,Coolant Temperature
+2151,51,2,yes,yes,observed,Coolant Temperature Sensor NTC (Raw/ADC)
+2152,52,2,yes,yes,verified,Fuel Temperature
+2153,53,2,yes,yes,observed,Fuel Temperature Sensor NTC (Raw/ADC)
+2157,57,2,yes,yes,unmapped,
+2158,58,2,yes,yes,verified,Boost Pressure Target (Absolute)
+2159,59,2,yes,yes,verified,Boost Pressure Measured (Absolute)
+215A,5A,2,yes,yes,observed,MAP Sensor Voltage (Raw)
+215B,5B,2,yes,yes,unmapped,
+215C,5C,2,yes,yes,unmapped,
+215D,5D,2,yes,yes,unmapped,
+215E,5E,2,yes,yes,unmapped,
+2160,60,2,yes,yes,unmapped,
+2161,61,2,yes,yes,unmapped,
+2162,62,2,yes,yes,unmapped,
+2163,63,2,yes,yes,unmapped,
+2164,64,2,yes,yes,unmapped,
+2165,65,2,yes,yes,unmapped,
+2166,66,2,yes,yes,unmapped,
+2167,67,2,yes,yes,unmapped,
+2168,68,2,yes,yes,unmapped,
+2169,69,2,yes,yes,unmapped,
+216A,6A,2,yes,yes,unmapped,
+216B,6B,2,yes,yes,unmapped,
+216C,6C,2,yes,yes,unmapped,
+216D,6D,2,yes,yes,unmapped,
+216E,6E,2,yes,yes,unmapped,
+216F,6F,2,yes,yes,unmapped,
+2170,70,2,yes,yes,unmapped,
+2171,71,2,yes,yes,unmapped,
+2172,72,2,yes,yes,unmapped,
+2173,73,2,yes,yes,unmapped,
+2174,74,1,yes,yes,unmapped,
+2175,75,2,yes,yes,verified,Intake Air Temperature (IAT)
+2176,76,2,yes,yes,observed,Intake Air Temperature Sensor NTC (Raw/ADC)
+2178,78,1,yes,yes,unmapped,
+2179,79,1,yes,yes,unmapped,
+217B,7B,2,yes,yes,unmapped,
+217C,7C,2,yes,yes,unmapped,
+2182,82,6,yes,yes,unmapped,
+2190,90,17,yes,no,verified,VIN Slot (ASCII)
+2191,91,11,yes,no,verified,Fiat/Alfa Drawing Number (ASCII)
+2192,92,11,yes,yes,verified,Bosch Hardware Number (ASCII)
+2193,93,1,yes,yes,unmapped,
+2194,94,11,yes,yes,verified,Bosch Software Number (ASCII)
+2195,95,2,yes,yes,unmapped,
+2196,96,6,yes,yes,verified,ECU Homologation / Variant Code (ASCII)
+2197,97,5,yes,yes,unmapped,
+219A,9A,1,yes,yes,unmapped,
+219B,9B,2,yes,yes,unmapped,
+219C,9C,2,yes,yes,unmapped,
+219D,9D,1,yes,yes,unmapped,
+219E,9E,2,yes,yes,unmapped,
+219F,9F,2,yes,yes,unmapped,
+21A0,A0,2,yes,yes,observed,Fuel Rail Pressure Measured (Raw)
+21A1,A1,2,yes,yes,verified,Fuel Rail Pressure Target
+21A2,A2,2,yes,yes,observed,Fuel Rail Regulator / Sensor (Raw)
+21A3,A3,2,yes,yes,unmapped,
+21A4,A4,2,yes,yes,unmapped,
+21A7,A7,2,yes,yes,unmapped,
+21A9,A9,1,yes,yes,unmapped,
+21AC,AC,1,yes,yes,unmapped,
+21AD,AD,2,yes,yes,unmapped,
+21AE,AE,1,yes,yes,unmapped,
+21AF,AF,1,yes,yes,unmapped,
+21B0,B0,2,yes,yes,unmapped,
+21B1,B1,2,yes,yes,verified,Atmospheric (Barometric) Pressure
+21B2,B2,9,yes,yes,unmapped,
+21B3,B3,9,yes,yes,unmapped,
+21B4,B4,9,yes,yes,unmapped,
+21B5,B5,9,yes,yes,unmapped,
+21B7,B7,36,yes,yes,unmapped,
+21B9,B9,2,yes,yes,unmapped,
+21BA,BA,2,yes,yes,unmapped,
+21BB,BB,2,yes,yes,unmapped,
+21BC,BC,2,yes,yes,verified,ECU Battery Voltage
+21BD,BD,4,yes,yes,verified,Engine Operating Time
+21BE,BE,2,yes,yes,unmapped,
+21C1,C1,2,yes,yes,unmapped,
+21C2,C2,12,yes,yes,unmapped,
+21C3,C3,12,yes,yes,unmapped,
+21C4,C4,12,yes,yes,unmapped,
+21C5,C5,2,yes,yes,unmapped,
+21C9,C9,2,yes,yes,verified,DPF Temperature
+21CA,CA,2,yes,yes,observed,DPF Temperature Sensor (Raw/ADC)
+21CB,CB,2,yes,yes,verified,DPF Differential Pressure (ΔP)
+21CC,CC,2,yes,yes,verified,DPF Differential Pressure Sensor Voltage
+21CD,CD,2,yes,yes,verified,DPF Clogging Percentage (Live)
+21CE,CE,1,yes,yes,verified,DPF State
+21CF,CF,2,yes,yes,unmapped,
+21D0,D0,1,yes,yes,unmapped,
+21D2,D2,1,yes,yes,unmapped,
+21D3,D3,2,yes,yes,verified,Last DPF Replacement Odometer
+21D4,D4,3,yes,yes,verified,Distance Since Last DPF Regeneration
+21D5,D5,1,yes,yes,unmapped,
+21D6,D6,2,yes,yes,verified,Average Temperature of Last Regenerations
+21D7,D7,2,yes,yes,verified,Average Distance Between Regenerations
+21D8,D8,2,yes,yes,verified,Average Duration of Last Regenerations
+21D9,D9,2,yes,yes,pending_calibration,Time of Regeneration (Live Progress Candidate)
+21DA,DA,1,yes,yes,verified,Number of Oil Changes
+21DB,DB,1,yes,yes,unmapped,
+21DC,DC,3,yes,yes,verified,Odometer at Last Oil Change
+21DD,DD,3,yes,yes,observed,Distance Driven With DPF Warning Lamp On
+21DE,DE,3,yes,yes,unmapped,
+21DF,DF,2,yes,yes,verified,Distance to Next Oil Change
+21E0,E0,2,yes,yes,verified,Oil Degradation Level
+21E1,E1,1,yes,yes,unmapped,
+21E2,E2,1,yes,yes,unmapped,
+21E3,E3,2,yes,yes,unmapped,
+21E4,E4,2,yes,yes,unmapped,
+21E5,E5,4,yes,yes,verified,Last ECU Replacement Odometer
+21E6,E6,1,yes,yes,unmapped,
+21E7,E7,1,yes,yes,unmapped,
+21E8,E8,1,yes,yes,unmapped,
+21E9,E9,1,yes,yes,unmapped,
+21EA,EA,1,yes,yes,unmapped,
+21EB,EB,1,yes,yes,unmapped,
+21EC,EC,1,yes,yes,unmapped,
+21ED,ED,1,yes,yes,unmapped,
+21EE,EE,2,yes,yes,unmapped,
+21EF,EF,2,yes,yes,unmapped,
+21F0,F0,9,yes,yes,composite_block,Battery & status fast block
+21F1,F1,14,yes,yes,composite_block,"Engine RPM, accelerator pedal & fuel rail block"
+21F2,F2,16,yes,yes,composite_block,"Temperatures composite block (Coolant, Fuel, IAT + NTC raw)"
+21F3,F3,13,yes,yes,composite_block,Boost & MAP composite block
+21F4,F4,11,yes,yes,composite_block_unmapped,Composite block (not fully mapped)
+21F5,F5,11,yes,yes,composite_block_unmapped,Composite block (not fully mapped)
+21F6,F6,10,yes,yes,composite_block_unmapped,Composite block (not fully mapped)
+21F7,F7,19,yes,yes,composite_block_unmapped,Composite block (not fully mapped)
+21F8,F8,15,yes,yes,composite_block,Complete live DPF telemetry in a single K-Line request
+21FA,FA,2,yes,yes,unmapped,
+21FB,FB,2,yes,yes,verified,Total Number of DPF Regenerations
+21FC,FC,1,yes,yes,verified,Regenerations Interrupted by Key-Off
+21FD,FD,2,yes,yes,unmapped,
+21FE,FE,1,yes,yes,unmapped,
