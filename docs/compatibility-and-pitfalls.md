@@ -40,9 +40,11 @@ If you have seen conflicting formulas on automotive forums, here are the ones ex
 2. **Vehicle Speed (`2131`):**
    - *Wrong:* `u16 * 0.01` (overestimates by `+28%`) or `21F0[2..3]` (stays `0x0000` while driving) or `21F1[2..3]` (accelerator pedal `213E`).
    - *Verified:* **`2131`**, Bosch Q9.7 fixed-point **`u16 / 128`** (`0.0078125` km/h/bit). Integrating `2131 / 128` over 200+ km matches the ECU odometer (`2103`) within `+0.2%..+0.4%` and matches true GPS speed.
-3. **Interrupted Regenerations (`21FC` vs `21D9`):**
-   - *Wrong:* reading `21D9` as interrupted regeneration count (both are `0` when no regen has been interrupted, causing confusion!).
-   - *Verified:* **`21FC` (`u8`)** is the counter for regenerations interrupted by key-off. **`21D9` (`u16`)** rises during active regeneration and is the primary candidate for `Time of regeneration` (exact scaling pending full live regen capture).
+   - *Engine-off quirk:* when `RPM == 0`, the ECU consistently returns a residual `~2 km/h` ghost value (`35/35` observed samples); coerce readings `≤ 3 km/h` to `0` whenever `RPM < 100`.
+3. **Interrupted Regenerations (`21FC`) vs Live Regeneration Progress (`21D9`):**
+   - *Wrong:* reading `21D9` as interrupted regeneration count (both are `0` at rest when no regen has been interrupted, causing confusion!).
+   - *Verified:* **`21FC` (`u8`)** is the counter for regenerations interrupted by key-off (increments `0 → 1` on abort and resets back to `0` upon completing the next regeneration). **`21D9` (`u16`)** is **`Time of regeneration`** (live regeneration progress), formula **`u16 * 100 / 65535`** (`%`) — verified end-to-end climbing linearly from `0x01E4` (`0.74%`) to `0xFFFF` (`100.00%`) over `~490 s` (max `654.5 °C`, clogging `110.1% → 11.3%`) and resetting immediately to `0x0000` on completion.
 4. **OBD-II Fuel Level (`012F`):**
    - *Wrong:* standard OBD-II `A * 100 / 255` (reads ~40% too low).
    - *Verified:* **`A * 100 / 153`**.
+   - *Key-off quirk:* querying `012F` during ignition shutdown / engine-off can return **`41 2F 00` (`0.0%`)** instead of a timeout/error. Sample `012F` only while the engine is running (`RPM ≥ 400`) and ignore `≤ 1.0%` values to avoid false refuel triggers on the next startup.

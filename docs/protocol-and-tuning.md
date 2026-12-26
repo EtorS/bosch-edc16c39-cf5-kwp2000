@@ -32,7 +32,7 @@ ATSHC133F1    # EOBD functional header
 012F          # Fuel level -> 412F<A>  (Fuel % = A * 100 / 153)
 ```
 
-> **Note:** On the Alfa 159 2.0 JTDm, `012F` full scale is **`153` (`0x99`)**, not the OBD-II standard `255`.
+> **Notes:** On the Alfa 159 2.0 JTDm, `012F` full scale is **`153` (`0x99`)**, not the OBD-II standard `255`. If `012F` is polled mid-session (by temporarily switching back from KWP2000 to EOBD), only trigger it while the engine is running (`RPM ≥ 400`) and discard `≤ 1.0%` readings, as querying during ignition key-off can return `41 2F 00` (`0.0%`).
 
 ---
 
@@ -97,7 +97,7 @@ To keep gauges responsive without starving DPF or diagnostic data on a `10.4 kba
 | Tier | Cadence | Commands | Data |
 | :--- | :--- | :--- | :--- |
 | **Hot Loop** | Continuous (`~6.1 cmd/s`) | `2130`, `2131`, `2159` (2 B each) | RPM (`2.5 Hz`), Speed (`2.5 Hz`), Measured Boost (`1.2 Hz`) |
-| **DPF Live** | Every `5 s` (`2.5 s` during regen) | `21F8` (15 B) | DPF Clogging (`[13..14]`), Temp (`[4..5]`), ΔP (`[8..9]`), ΔP mV (`[10..11]`), State (`[12]`) |
+| **DPF Live** | Every `5 s` (`2.5 s` during regen); `21D9` every `3 s` when DPF `≥ 450 °C` or regen active | `21F8` (15 B), `21D9` (2 B) | DPF Clogging (`[13..14]`), Temp (`[4..5]`), ΔP (`[8..9]`), ΔP mV (`[10..11]`), State (`[12]`), Regen Progress `0–100%` (`21D9`) |
 | **Medium** | 1 block every `~3.5 s` (round-robin) | `21F2`, `21F0`, `21F1` | Coolant/Fuel/IAT, Battery V, Pedal %, Rail target |
 | **Odometer** | Every `30 s` | `2103` | ECU Odometer (0.1 km) |
 | **Dynamic Slow** | 1 LID every `~6 s` (round-robin) | `2121`–`2124`, `21D4`, `21FB`, `21FC` | Injector corrections (1–4), km since regen, total & interrupted regens |

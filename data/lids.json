@@ -15,7 +15,7 @@
     "tester_present": "3E -> 7E",
     "stop_communication": "82 -> C2",
     "total_positive_mode21_lids": 179,
-    "last_updated": "2026-12-25"
+    "last_updated": "2026-12-26"
   },
   "single_lids": [
     {
@@ -44,7 +44,7 @@
       "unit": "km/h",
       "status": "verified",
       "composite_block": null,
-      "notes": "Bosch EDC16 Q9.7 fixed-point (0.0078125 km/h per bit), NOT u16 * 0.01. Verified over 220+ km within +0.2%..+0.4% of ECU odometer and matches GPS (~4-5% lower than analog cluster due to ECE-R39)."
+      "notes": "Bosch EDC16 Q9.7 fixed-point (0.0078125 km/h per bit), NOT u16 * 0.01. Verified over 220+ km within +0.2%..+0.4% of ECU odometer and matches GPS (~4-5% lower than analog cluster due to ECE-R39). Engine-off quirk: reports a residual ~2 km/h ghost value when RPM == 0; coerce readings <= 3 km/h to 0 when RPM < 100."
     },
     {
       "command": "213E",
@@ -470,15 +470,15 @@
       "command": "21D9",
       "lid": "D9",
       "category": "dpf",
-      "name": "Time of Regeneration (Live Progress Candidate)",
+      "name": "Time of Regeneration (DPF Regeneration Progress)",
       "bytes": 2,
       "type": "u16",
       "endianness": "big",
-      "formula": "TBD (pending live regen calibration)",
-      "unit": "% (TBD)",
-      "status": "pending_calibration",
+      "formula": "u16 * 100 / 65535",
+      "unit": "%",
+      "status": "verified",
       "composite_block": null,
-      "notes": "Observed 0 at rest and 1978 raw at ~609 °C during active regen. NOT interrupted regenerations (that is 21FC). Exact scaling factor will be updated after next full live regen log."
+      "notes": "Verified end-to-end during a live active DPF regeneration (~490 s span, max 654.5 °C, clogging 110.1% -> 11.3%): climbs linearly from 0x01E4 (0.74%) to 0xFFFF (100.00%), then resets immediately to 0x0000 on completion. NOT interrupted regenerations (that is 21FC)."
     },
     {
       "command": "21DD",
@@ -534,7 +534,7 @@
       "unit": "count",
       "status": "verified",
       "composite_block": null,
-      "notes": "Verified live incrementing 0 -> 1 after an interrupted regen (matches AlfaOBD)."
+      "notes": "Verified live incrementing 0 -> 1 after an interrupted regen and resetting back to 0 upon completion of the next full regeneration (matches AlfaOBD)."
     },
     {
       "command": "21DA",
@@ -1014,7 +1014,7 @@
       "formula": "A * 100 / 153",
       "unit": "%",
       "status": "verified",
-      "notes": "Full-scale byte is 153 (0x99), NOT standard 255! Not exposed in KWP2000 21F0-21F8 blocks."
+      "notes": "Full-scale byte is 153 (0x99), NOT standard 255! Not exposed in KWP2000 21F0-21F8 blocks. Key-off quirk: querying 012F during ignition shutdown / engine-off can return 41 2F 00 (0.0%) instead of a timeout; only sample with engine running (e.g., RPM >= 400) and discard <= 1.0%."
     }
   ],
   "dtc_commands": {

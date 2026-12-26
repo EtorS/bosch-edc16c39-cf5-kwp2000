@@ -141,7 +141,7 @@ command,lid_hex,byte_count,responded_engine_off,responded_engine_on,mapping_stat
 21D6,D6,2,yes,yes,verified,Average Temperature of Last Regenerations
 21D7,D7,2,yes,yes,verified,Average Distance Between Regenerations
 21D8,D8,2,yes,yes,verified,Average Duration of Last Regenerations
-21D9,D9,2,yes,yes,pending_calibration,Time of Regeneration (Live Progress Candidate)
+21D9,D9,2,yes,yes,verified,Time of Regeneration (DPF Regeneration Progress)
 21DA,DA,1,yes,yes,verified,Number of Oil Changes
 21DB,DB,1,yes,yes,unmapped,
 21DC,DC,3,yes,yes,verified,Odometer at Last Oil Change

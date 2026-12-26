@@ -93,7 +93,7 @@ All integers are **big-endian**. Signed values (`s16`) use two's complement.
 | Command | Bytes | Type | Formula | Unit | Parameter & Notes |
 | :---: | :---: | :---: | :--- | :---: | :--- |
 | **`2130`** | 2 | `u16` | `u16 * 0.25` | `rpm` | **Engine RPM** — fast 2-byte read (preferred over `21F1` in hot loops) |
-| **`2131`** | 2 | `u16` | `u16 / 128` | `km/h` | **True ECU Vehicle Speed** — Bosch Q9.7 (`0.0078125` km/h/bit), **NOT** `u16 * 0.01` |
+| **`2131`** | 2 | `u16` | `u16 / 128` | `km/h` | **True ECU Vehicle Speed** — Bosch Q9.7 (`0.0078125` km/h/bit), **NOT** `u16 * 0.01` *(reports `~2 km/h` ghost value at `0 RPM`; clamp `≤ 3 km/h` to `0` when engine off)* |
 | **`213E`** | 2 | `u16` | `u16 * 100 / 65535` | `%` | **Accelerator Pedal Position** (`0–100%`) |
 | **`2158`** | 2 | `u16` | `u16 - 32768` | `mbar` | **Boost Pressure Target (absolute)** |
 | **`2159`** | 2 | `u16` | `u16 - 32768` | `mbar` | **Boost Pressure Measured (absolute)** — relative bar = `(abs - baro) / 1000` |
@@ -119,8 +119,8 @@ All integers are **big-endian**. Signed values (`s16`) use two's complement.
 | **`21D7`** | 2 | `u16` | `u16` | `km` | **Average Distance Between Regenerations** |
 | **`21D8`** | 2 | `u16` | `u16` | `s` | **Average Duration of Last Regenerations** |
 | **`21FB`** | 2 | `u16` | `u16` | `count` | **Total Number of Regenerations** |
-| **`21FC`** | 1 | `u8` | `u8` | `count` | **Regenerations Interrupted by Key-Off** *(NOT `21D9`!)* |
-| **`21D9`** | 2 | `u16` | *TBD (pending regen)* | `%` | **Candidate: `Time of regeneration`** — `0` at rest, observed `1978` raw at `~609 °C` during active regen *(formula will be updated after next full live regeneration capture)* |
+| **`21FC`** | 1 | `u8` | `u8` | `count` | **Regenerations Interrupted by Key-Off** *(NOT `21D9`! Increments on abort, resets to `0` after next completed regen)* |
+| **`21D9`** | 2 | `u16` | `u16 * 100 / 65535` | `%` | **Time of Regeneration (DPF Regeneration Progress)** — verified live (`0x01E4` `0.74%` → `0xFFFF` `100.00%` → `0x0000` over `~490 s`, `110.1% → 11.3%` clogging, max `654.5 °C`) |
 | **`21DD`** | 3 | `u24` | `u24 * 0.1` | `km` | **Distance Driven With DPF Warning Lamp On** *(observed `0`, 0.1 km scaling inferred)* |
 | **`21D3`** | 2 | `u16` | `u16 * 10` | `km` | **Last DPF Replacement Odometer** |
 
@@ -141,7 +141,7 @@ All integers are **big-endian**. Signed values (`s16`) use two's complement.
 | **`2194`** | 11 | `ascii` | `ascii` | `string` | Bosch Software Number *(e.g. `1037515032`)* |
 | **`2196`** | 6 | `ascii` | `ascii` | `string` | Homologation / Variant Code *(e.g. `9394N`)* |
 
-> **Fuel Tank Level (EOBD Mode `01` only):** Fuel level is **not** in `21F0`–`21F8`. Query **`012F`** in a standard EOBD functional session (`ATSHC133F1`) using **`A * 100 / 153`** (full scale is `153`, not `255`), then switch to `ATSH8110F1` + `1081` for KWP2000 polling.
+> **Fuel Tank Level (EOBD Mode `01` only):** Fuel level is **not** in `21F0`–`21F8`. Query **`012F`** in a standard EOBD functional session (`ATSHC133F1`) using **`A * 100 / 153`** (full scale is `153`, not `255`), then switch to `ATSH8110F1` + `1081` for KWP2000 polling. Only sample `012F` with engine running (`RPM ≥ 400`) and discard `≤ 1.0%` readings, as querying during ignition key-off can return `41 2F 00` (`0.0%`).
 
 ---
 
@@ -162,8 +162,8 @@ Full decoding rules, worked example (`58010130A4` → `P0130`), and NRC meanings
 
 1. **DTC group is `FF00`, not `FFFF`:** `1800FFFF` and `14FFFF` return `7F 18 12` / `7F 14 12`. Never silently treat a `7F` negative response as "0 DTCs".
 2. **Do NOT read DPF clogging from `21F8[0..1]`:** bytes `[0..1]` (`69 76`) and `[2..3]` (`00 00`) are static traps. The real live clogging % is **`21F8[13..14]` (`21CD`)** with **`u16 * 1000 / 65535`**.
-3. **Interrupted regenerations are on `21FC`, not `21D9`:** `21FC` (`u8`) increments when a regen is aborted by key-off; `21D9` (`u16`) becomes non-zero during active regeneration.
-4. **Vehicle speed `2131` is `u16 / 128` (Q9.7), not `u16 * 0.01`:** using `* 0.01` overestimates speed by `+28%`. Also note `21F0[2..3]` stays `0x0000` in motion and `21F1[2..3]` is the accelerator pedal (`213E`), not speed.
+3. **Interrupted regenerations are on `21FC`, not `21D9`:** `21FC` (`u8`) increments when a regen is aborted by key-off (and resets to `0` after the next completed regen); `21D9` (`u16 * 100 / 65535`) is the live regeneration progress (`0–100%`), resetting immediately to `0x0000` on completion.
+4. **Vehicle speed `2131` is `u16 / 128` (Q9.7), not `u16 * 0.01`:** using `* 0.01` overestimates speed by `+28%`. With engine off (`0 RPM`), `2131` consistently reports a `~2 km/h` ghost value (clamp `≤ 3 km/h` to `0` when `RPM < 100`). Also note `21F0[2..3]` stays `0x0000` in motion and `21F1[2..3]` is the accelerator pedal (`213E`), not speed.
 5. **No CAN engine diagnostics & no Mode `01`/`22` DPF PIDs:** `ATSP7` returns `CAN ERROR`, Mode `01` EGT/DPF PIDs return `7F 01 12`, and Mode `22` on K-Line returns `7F 22 11`.
 6. **Physical KWP2000 and EOBD sessions are mutually exclusive:** once `ATSH8110F1` + `1081` is active, `0100` returns `7F 01 11`. Always close with `82` → `ATPC` before switching headers.
 
@@ -180,9 +180,8 @@ Full decoding rules, worked example (`58010130A4` → `P0130`), and NRC meanings
 
 ---
 
-## Pending Updates & Contributions
+## Contributions
 
-- **`21D9` (`Time of regeneration`) live calibration:** once a full active regeneration is logged end-to-end, `data/lids.json`, `data/lids.csv`, and this README will be updated with the exact verified scaling formula.
 - **Unmapped LIDs:** pull requests or issues with verified cross-checks against AlfaOBD / MultiECUScan (especially for remaining LIDs in [`data/positive-lids-inventory.csv`](data/positive-lids-inventory.csv) or differences on CF4 / 1.9 / 2.4 JTDm variants) are very welcome!
 
 ---
